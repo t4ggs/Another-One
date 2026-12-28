@@ -1,0 +1,371 @@
+/* =========================================================
+   Palette and fonts: change these and the whole page follows
+   ========================================================= */
+:root {
+    --bg: #efeedb;
+    --ink: #26301f;
+    --muted: #5d6652;
+    --forest: #1f3d12;       /* deep green for header and footer */
+    --green: #4e9f0b;        /* your original green */
+    --leaf: #7edf2e;         /* your original light green */
+    --gold: #e0b04a;
+    --terracotta: #b5532f;
+    --card: #fffdf6;
+
+    --display: 'Cinzel', 'Times New Roman', serif;   /* Roman inscription style */
+    --body: 'Lora', Georgia, serif;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at 10% 0%, rgba(126, 223, 46, 0.18), transparent 40%),
+        radial-gradient(circle at 90% 100%, rgba(224, 176, 74, 0.20), transparent 40%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 16px 8px;
+}
+
+h1, h2, h3 {
+    font-family: var(--display);
+    color: var(--forest);
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 1.7rem;
+    margin-top: 56px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* decorative gold line after each section heading */
+h2::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+}
+
+h3 {
+    text-align: center;
+    font-size: 1.3rem;
+    margin: 4px 0 16px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* =========================================================
+   Header and navigation
+   ========================================================= */
+header {
+    background:
+        linear-gradient(135deg, rgba(31, 61, 18, 0.96), rgba(78, 159, 11, 0.85)),
+        var(--forest);
+    color: #fff;
+    text-align: center;
+    padding: 56px 16px 32px;
+    border-bottom: 5px solid var(--gold);
+}
+
+header > * {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.eyebrow {
+    font-family: var(--display);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--gold);
+    margin: 0 auto 8px;
+}
+
+header h1 {
+    color: #fff;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    letter-spacing: 0.04em;
+    margin: 0 auto 8px;
+}
+
+.tagline {
+    font-style: italic;
+    color: #e6f1d6;
+    margin: 0 auto 28px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 6px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background: var(--gold);
+    color: var(--forest);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   Intro text
+   ========================================================= */
+#intro p {
+    font-size: 1.15rem;
+    border-left: 5px solid var(--terracotta);
+    padding: 4px 0 4px 20px;
+    margin: 32px 0 0;
+    color: var(--muted);
+}
+
+/* =========================================================
+   Phrases: 4 cards on top, 4 on the bottom
+   ========================================================= */
+.latin-phrases {
+    list-style: none;
+    padding: 0;
+    margin: 28px 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.latin-phrases li {
+    background: var(--card);
+    border-radius: 12px;
+    border-top: 4px solid var(--gold);
+    padding: 20px 14px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(31, 61, 18, 0.10);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.latin-phrases li:nth-child(even) { border-top-color: var(--green); }
+.latin-phrases li:nth-child(3n)   { border-top-color: var(--terracotta); }
+
+.latin-phrases li:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(31, 61, 18, 0.18);
+}
+
+.latin-phrases strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.05rem;
+    color: var(--forest);
+    margin-bottom: 6px;
+}
+
+.meaning {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* =========================================================
+   Stories: each one is a row, Latin on the left,
+   picture and translation on the right
+   ========================================================= */
+#stories {
+    counter-reset: story;
+}
+
+.latin-story {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 48px;
+    background: var(--card);
+    border-radius: 14px;
+    border-top: 6px solid var(--green);
+    box-shadow: 0 3px 10px rgba(31, 61, 18, 0.12);
+    scroll-margin-top: 32px;
+    counter-increment: story;
+}
+
+/* little round number badge on each card */
+.latin-story::before {
+    content: counter(story);
+    position: absolute;
+    top: -18px;
+    left: 20px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--gold);
+    font-family: var(--display);
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* each story gets its own accent colour */
+#jupiter-and-europa { border-top-color: var(--terracotta); }
+#familia-romana     { border-top-color: var(--green); }
+#pater-noster       { border-top-color: var(--gold); }
+
+/* ----- Left side: the Latin ----- */
+.story-latin {
+    padding: 32px 24px 24px;
+}
+
+.story-latin p {
+    margin: 0;
+}
+
+/* Verse is centered, short lines look stretched when justified */
+.verse {
+    text-align: center;
+}
+
+/* ----- Right side: picture + translation ----- */
+.story-translation {
+    margin: 16px;
+    padding: 16px;
+    min-height: 260px;
+    border-radius: 12px;
+    background-color: var(--forest);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+}
+
+/* The pictures (SVG files in the same folder as this CSS) */
+.img-europa  { background-image: url("Jupiter.jpg"); }
+.img-familia { background-image: url("familia.jpg"); }
+.img-pater   { background-image: url("vulgate.jpg"); }
+
+/* When closed, put the button in the middle of the picture */
+.story-translation:not(:has(details[open])) {
+    justify-content: center;
+    align-items: center;
+}
+
+/* ----- Click-to-reveal translation ----- */
+details {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+summary {
+    display: inline-block;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--display);
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    color: var(--forest);
+    background: var(--card);
+    border: 2px solid var(--gold);
+    padding: 8px 18px;
+    border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    transition: background 0.2s, transform 0.2s;
+}
+
+summary::-webkit-details-marker { display: none; }
+
+summary::before { content: "\25B8\00a0"; }
+details[open] summary::before { content: "\25BE\00a0"; }
+
+summary:hover {
+    background: #fff;
+    transform: translateY(-2px);
+}
+
+/* The text sits on a soft cream panel so it stays readable over the picture */
+.translation-text {
+    margin-top: 12px;
+    padding: 14px 18px;
+    background: rgba(255, 253, 246, 0.94);
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.translation-text p {
+    margin: 0 0 0.7em;
+    font-style: italic;
+    color: var(--ink);
+}
+
+.translation-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+footer {
+    margin-top: 64px;
+    background: var(--forest);
+    border-top: 5px solid var(--gold);
+    color: var(--gold);
+    text-align: center;
+    font-family: var(--display);
+    letter-spacing: 0.1em;
+    padding: 24px 16px;
+}
+
+footer p { margin: 0; }
+
+/* =========================================================
+   Smaller screens and accessibility
+   ========================================================= */
+@media (max-width: 800px) {
+    .latin-phrases { grid-template-columns: repeat(2, 1fr); }
+
+    /* stack Latin on top, picture + translation below */
+    .latin-story { grid-template-columns: 1fr; }
+    .story-translation { min-height: 220px; margin-top: 0; }
+}
+
+@media (max-width: 450px) {
+    header { padding-top: 40px; }
+    h2 { font-size: 1.4rem; }
+    .latin-phrases { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
